@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>DADA on Instagram</title>
-<meta name="claude:search" content="Clickable preview of DADA restaurant's Instagram page. A profile with a grid of reels, single posts and swipe carousels; tap a picture to open it, swipe through a carousel, or play a reel full screen with sound. Cream paper and bordeaux look, photo feed mock-up, social media plan.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Preview of DADA’s Instagram page: reels, posts and carousels.">
+<meta property="og:title" content="DADA on Instagram"><meta property="og:description" content="Preview: reels, posts and carousels."><meta property="og:image" content="https://dorr-group.github.io/dorr/dada/cover.jpg?v=6">
+<link rel="icon" href="icon.png?v=1"><link rel="apple-touch-icon" href="icon.png?v=1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{color-scheme:light;--bg:#fffdf8;--ink:#1d0f0c;--soft:#75645c;--line:#eadfce;--red:#4e0000;--linen:#fcf1db}
@@ -32,7 +35,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 .grid button::after{content:"";position:absolute;inset:0;background:#160406;opacity:0;transition:opacity .15s}.grid button:active::after{opacity:.25}
 </style>
 <header class="top"><b>DADA</b><span class="tag">Preview, not live</span></header>
-<section class="me"><div class="ava"><img src="logo.png" alt="DADA"></div>
+<section class="me"><div class="ava"><img src="logo.png?v=1" alt="DADA"></div>
 <div class="nums"><div><b id="n1"></b><span>posts</span></div><div><b id="n2"></b><span>reels</span></div><div><b id="n3"></b><span>carousels</span></div></div></section>
 <section class="bio"><p><b>DADA</b></p><p>A small room in DIFC where nobody has to perform.</p><p class="k">Burj Daman, DIFC, Dubai</p></section>
 <nav class="hl" id="hl" aria-label="Highlights"></nav>
@@ -42,7 +45,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 .ov{position:fixed;inset:0;margin-inline:auto;max-width:560px;background:var(--bg);z-index:20;overflow-y:auto;overscroll-behavior:contain}
 .bar{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;border-bottom:1px solid var(--line)}
 .bar button{width:44px;height:44px;display:grid;place-items:center}.bar div{line-height:1.15}.bar small{color:var(--soft);font-size:13px}
-.post{padding-bottom:22px}.ph{display:flex;align-items:center;gap:10px;padding:10px 12px}.ph i{width:34px;height:34px;border-radius:50%;background:var(--red) url(logo.png) center/72% no-repeat}.ph small{display:block;color:var(--soft);font-size:13px;line-height:1.2}
+.post{padding-bottom:22px}.ph{display:flex;align-items:center;gap:10px;padding:10px 12px}.ph i{width:34px;height:34px;border-radius:50%;background:var(--red) url(logo.png?v=1) center/72% no-repeat}.ph small{display:block;color:var(--soft);font-size:13px;line-height:1.2}
 .med{position:relative;background:#e9dcc6}
 .snap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.snap::-webkit-scrollbar{display:none}
 .snap img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;display:block}
@@ -105,7 +108,7 @@ P.forEach(p=>{if(p.s)p.s=p.s.map(s=>s+V)});
 const reels=P.filter(p=>p.v),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('n1').textContent=P.length;$('n2').textContent=reels.length;$('n3').textContent=P.filter(p=>p.s&&p.s.length>1).length;
 const cover=p=>p.v?`v/${p.v}-cover.jpg${V}`:p.s[0];
-$('hl').innerHTML=[['kitchen','Kitchen'],['draw','Drawings'],['city','Outside'],['mag','Edition 01'],['sticker','The bar']].filter(h=>P.some(p=>p.id===h[0])).map(([id,n],k)=>`<button data-o="${id}"><i style="background-image:url('i/no${k+1}.jpg')"></i>${n}</button>`).join('');
+$('hl').innerHTML=[['kitchen','Kitchen'],['draw','Drawings'],['city','Outside'],['mag','Edition 01'],['sticker','The bar']].filter(h=>P.some(p=>p.id===h[0])).map(([id,n],k)=>`<button data-o="${id}"><i style="background-image:url('i/no${k+1}.jpg?v=2')"></i>${n}</button>`).join('');
 const grid=t=>{$('grid').innerHTML=P.filter(p=>t==='all'||(t==='reel'?p.v:p.s&&p.s.length>1)).map(p=>`<button data-o="${p.id}" aria-label="${esc((p.v?'Reel: ':p.s.length>1?'Carousel: ':'Post: ')+p.t)}" style="background-image:url('${cover(p)}')">${p.v?I.reel:p.s.length>1?I.car:''}</button>`).join('')};
 grid('all');
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));grid(b.dataset.t)});
