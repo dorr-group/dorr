@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>DADA on Instagram</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Preview of DADA’s Instagram page: reels, posts and carousels.">
-<meta property="og:title" content="DADA on Instagram"><meta property="og:description" content="Preview: reels, posts and carousels."><meta property="og:image" content="https://dorr-group.github.io/dorr/dada/cover.jpg?v=6">
+<meta property="og:title" content="DADA on Instagram"><meta property="og:description" content="Preview: reels, posts and carousels."><meta property="og:image" content="https://dorr-group.github.io/dorr/dada/cover.jpg?v=7">
 <link rel="icon" href="icon.png?v=1"><link rel="apple-touch-icon" href="icon.png?v=1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -75,40 +75,46 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 const $=i=>document.getElementById(i),seq=(p,n)=>Array.from({length:n},(_,k)=>`i/${p}${k+1}.jpg`);
 const I={heart:'<svg class="h" width="26" height="26" viewBox="0 0 24 24"><path d="M12 20.3S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.1-8.5 11.1z"/></svg>',talk:'<svg width="25" height="25" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 0-3.7 7l3.4 1-1-3.300a8.400 8.400 0 0 0 1.300-4.700z"/></svg>',send:'<svg width="25" height="25" viewBox="0 0 24 24"><path d="M21 4L3 10.500l7 3.200L13.200 21z M10 13.700L21 4"/></svg>',save:'<svg width="25" height="25" viewBox="0 0 24 24"><path d="M6 3.500h12v17l-6-4.700-6 4.700z"/></svg>',reel:'<svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2.300"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.500l6 3.500-6 3.500z" fill="currentColor"/></svg>',car:'<svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="3" fill="currentColor"/><path d="M8 3h10a3 3 0 0 1 3 3v10" stroke-width="2.300"/></svg>',play:'<svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>',on:'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/></svg>',off:'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M16 9.500l5 5M21 9.500l-5 5"/></svg>'};
 /* newest first, three to a row */
-const V='?v=6',P=[
-{"id": "kitchen", "t": "Back of house", "c": "“Nobody in the kitchen sits still for a portrait.”", "l": "The kitchen, 19:50", "v": "kitchen"},
-{"id": "bottle", "t": "What happened to the bottle", "c": "We keep the empties.", "s": ["i/bottle-1.jpg", "i/bottle-2.jpg", "i/bottle-3.jpg", "i/bottle-4.jpg", "i/bottle-5.jpg", "i/bottle-6.jpg"]},
-{"id": "party", "t": "It looks like a dinner party", "c": "From the street, it looks like a dinner party. The door’s open.", "v": "party"},
-{"id": "minute", "t": "Back in a minute", "c": "Back in a minute. Nobody touch the snails.", "s": ["i/minute.jpg"]},
-{"id": "bread", "t": "Bread first", "c": "The first thing we give you is the thing nobody ordered.", "s": ["i/bread-1.jpg", "i/bread-2.jpg", "i/bread-3.jpg", "i/bread-4.jpg", "i/bread-5.jpg", "i/bread-6.jpg", "i/bread-7.jpg", "i/bread-8.jpg"]},
+const V='?v=7',P=[
+{"id": "m1", "t": "Edition 01", "c": "Edition 01. A small room in DIFC where nobody has to perform.", "s": ["i/m1.jpg"]},
+{"id": "p4", "t": "Back in a minute", "c": "Back in a minute. Nobody touch the snails.", "s": ["i/p4.jpg"]},
+{"id": "m9", "t": "In another life", "c": "In another life.", "s": ["i/m9.jpg"]},
 {"id": "draw", "t": "Someone was drawing us", "c": "Whoever drew this, you left your pen.", "v": "draw"},
-{"id": "mag", "t": "Edition 01", "c": "Edition 01. Best read at the counter.", "s": ["i/mag.jpg"]},
-{"id": "volume", "t": "One hand on the volume", "c": "1 PM, 6 PM, 10 PM. Same room.", "s": ["i/volume-1.jpg", "i/volume-2.jpg", "i/volume-3.jpg", "i/volume-4.jpg", "i/volume-5.jpg", "i/volume-6.jpg", "i/volume-7.jpg"]},
-{"id": "sticker", "t": "Room at the counter, the reel", "c": "It was quiet at seven. It didn’t last.", "v": "sticker"},
-{"id": "twelve", "t": "Twelve seats. One conversation", "c": "Twelve seats. One conversation.", "s": ["i/twelve.jpg"]},
-{"id": "table", "t": "The table grows", "c": "It was booked for two.", "s": ["i/table-1.jpg", "i/table-2.jpg", "i/table-3.jpg", "i/table-4.jpg", "i/table-5.jpg", "i/table-6.jpg"]},
-{"id": "leave", "t": "Leave your story at DADA", "c": "Leave your story at DADA.", "s": ["i/leave.jpg"]},
-{"id": "there", "t": "You had to be there", "c": "You had to be there.", "v": "there"},
+{"id": "kitchen", "t": "Back of house", "c": "“Nobody in the kitchen sits still for a portrait.”", "l": "The kitchen, 19:50", "v": "kitchen"},
+{"id": "m2", "t": "By accident", "c": "Nobody ends up here by accident.", "s": ["i/m2.jpg"]},
+{"id": "bread", "t": "Bread first", "c": "The first thing we give you is the thing nobody ordered.", "s": ["i/bread-1.jpg", "i/bread-2.jpg", "i/bread-3.jpg", "i/bread-4.jpg", "i/bread-5.jpg", "i/bread-6.jpg", "i/bread-7.jpg"]},
+{"id": "p7", "t": "You saw nothing", "c": "You saw nothing.", "s": ["i/p7.jpg"]},
+{"id": "party", "t": "It looks like a dinner party", "c": "From the street, it looks like a dinner party. The door’s open.", "v": "party"},
+{"id": "p8", "t": "The usual", "c": "The usual. To nothing.", "s": ["i/p8.jpg"]},
+{"id": "bottle", "t": "What happened to the bottle", "c": "We keep the empties.", "s": ["i/bottle-1.jpg", "i/bottle-2.jpg", "i/bottle-3.jpg", "i/bottle-4.jpg", "i/bottle-5.jpg", "i/bottle-6.jpg"]},
+{"id": "m4", "t": "Outside, inside", "c": "18:40, outside. 21:30, inside.", "s": ["i/m4.jpg"]},
+{"id": "m5", "t": "Nobody left early", "c": "Nobody left early.", "s": ["i/m5.jpg"]},
 {"id": "perfect", "t": "Perfection is boring", "c": "Perfection is boring. We tried it once.", "v": "perfect"},
-{"id": "city", "t": "The city outside", "c": "Out of office.", "s": ["i/city-1.jpg", "i/city-2.jpg", "i/city-3.jpg", "i/city-4.jpg", "i/city-5.jpg"]},
-{"id": "marks", "t": "Somebody was here", "c": "Somebody was here. The evidence is mostly wine.", "s": ["i/marks-1.jpg", "i/marks-2.jpg", "i/marks-3.jpg", "i/marks-4.jpg", "i/marks-5.jpg", "i/marks-6.jpg"]},
-{"id": "drink", "t": "Just one drink", "c": "“Just one drink.”", "l": "19:10 to 01:10", "v": "drink"},
-{"id": "nothing", "t": "You saw nothing", "c": "You saw nothing.", "s": ["i/nothing.jpg"]},
-{"id": "breathe", "t": "Let her breathe", "c": "Let her breathe. Then tell it again.", "s": ["i/breathe.jpg"]},
+{"id": "m7", "t": "The record", "c": "Someone always changes the record.", "s": ["i/m7.jpg"]},
+{"id": "p5", "t": "Leave your story at DADA", "c": "Leave your story at DADA.", "s": ["i/p5.jpg"]},
+{"id": "table", "t": "The table grows", "c": "It was booked for two.", "s": ["i/table-1.jpg", "i/table-2.jpg", "i/table-3.jpg", "i/table-4.jpg", "i/table-5.jpg", "i/table-6.jpg"]},
+{"id": "p1", "t": "Commitment to nonsense", "c": "The universe respects commitment to nonsense.", "s": ["i/p1.jpg"]},
+{"id": "there", "t": "You had to be there", "c": "You had to be there.", "v": "there"},
 {"id": "two", "t": "A table for two", "c": "It started as a table for two.", "v": "two"},
-{"id": "taxi", "t": "The taxi", "c": "“Burj Daman, please. No, the other door.”", "l": "DIFC, Dubai", "s": ["i/taxi.jpg"]},
+{"id": "m8", "t": "Right behind you", "c": "Right behind you.", "s": ["i/m8.jpg"]},
+{"id": "m6", "t": "Room at the counter tonight", "c": "There’s room at the counter tonight.", "s": ["i/m6.jpg"]},
+{"id": "volume", "t": "One hand on the volume", "c": "1 PM, 6 PM, 10 PM. Same room.", "s": ["i/volume-1.jpg", "i/volume-2.jpg", "i/volume-3.jpg", "i/volume-4.jpg", "i/volume-5.jpg", "i/volume-6.jpg", "i/volume-7.jpg"]},
 {"id": "guide", "t": "A field guide to dinner", "c": "Table manners, roughly.", "v": "guide"},
-{"id": "usual", "t": "The usual", "c": "The usual.", "s": ["i/usual.jpg"]},
-{"id": "eight", "t": "Dinner at eight", "c": "Dinner at eight. Nine, realistically.", "s": ["i/eight.jpg"]},
-{"id": "nonsense", "t": "The universe respects commitment to nonsense", "c": "The universe respects commitment to nonsense.", "s": ["i/nonsense.jpg"]},
+{"id": "p3", "t": "Twelve seats", "c": "Twelve seats. One conversation.", "s": ["i/p3.jpg"]},
+{"id": "marks", "t": "Somebody was here", "c": "Somebody was here. The evidence is mostly wine.", "s": ["i/marks-1.jpg", "i/marks-2.jpg", "i/marks-3.jpg", "i/marks-4.jpg", "i/marks-5.jpg", "i/marks-6.jpg"]},
+{"id": "city", "t": "The city outside", "c": "Out of office.", "s": ["i/city-1.jpg", "i/city-2.jpg", "i/city-3.jpg", "i/city-4.jpg", "i/city-5.jpg"]},
 {"id": "story", "t": "Two sides to every story", "c": "Keep swiping. It’s one room.", "s": ["i/story-0.jpg", "i/story-1.jpg", "i/story-2.jpg", "i/story-3.jpg", "i/story-4.jpg", "i/story-5.jpg", "i/story-6.jpg"]},
-{"id": "plaza", "t": "The plaza", "c": "Nobody ends up here by accident.", "l": "DIFC, Dubai", "s": ["i/plaza.jpg"]}
+{"id": "m3", "t": "From five", "c": "The counter’s yours from five.", "s": ["i/m3.jpg"]},
+{"id": "p6", "t": "Elbows on the table", "c": "Elbows on the table. Please.", "s": ["i/p6.jpg"]},
+{"id": "drink", "t": "Just one drink", "c": "“Just one drink.”", "l": "19:10 to 01:10", "v": "drink"},
+{"id": "p2", "t": "I’d order this", "c": "I’d order this.", "s": ["i/p2.jpg"]},
+{"id": "sticker", "t": "Room at the counter, the reel", "c": "It was quiet at seven. It didn’t last.", "v": "sticker"}
 ];
 P.forEach(p=>{if(p.s)p.s=p.s.map(s=>s+V)});
 const reels=P.filter(p=>p.v),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('n1').textContent=P.length;$('n2').textContent=reels.length;$('n3').textContent=P.filter(p=>p.s&&p.s.length>1).length;
 const cover=p=>p.v?`v/${p.v}-cover.jpg${V}`:p.s[0];
-$('hl').innerHTML=[['kitchen','Kitchen'],['draw','Drawings'],['city','Outside'],['mag','Edition 01'],['sticker','The bar']].filter(h=>P.some(p=>p.id===h[0])).map(([id,n],k)=>`<button data-o="${id}"><i style="background-image:url('i/no${k+1}.jpg?v=2')"></i>${n}</button>`).join('');
+$('hl').innerHTML=[['kitchen','Kitchen'],['draw','Drawings'],['city','Outside'],['m1','Edition 01'],['sticker','The bar']].filter(h=>P.some(p=>p.id===h[0])).map(([id,n],k)=>`<button data-o="${id}"><i style="background-image:url('i/no${k+1}.jpg?v=2')"></i>${n}</button>`).join('');
 const grid=t=>{$('grid').innerHTML=P.filter(p=>t==='all'||(t==='reel'?p.v:p.s&&p.s.length>1)).map(p=>`<button data-o="${p.id}" aria-label="${esc((p.v?'Reel: ':p.s.length>1?'Carousel: ':'Post: ')+p.t)}" style="background-image:url('${cover(p)}')">${p.v?I.reel:p.s.length>1?I.car:''}</button>`).join('')};
 grid('all');
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));grid(b.dataset.t)});
